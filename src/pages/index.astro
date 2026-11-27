@@ -1,0 +1,279 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const dumplings = [
+  ["Pierogi ruskie", "ziemniaki, twaróg, cebula", "22 zł"],
+  ["Pierogi z mięsem", "delikatne mięso, cebula", "24 zł"],
+  ["Pierogi z kapustą i grzybami", "tradycyjny farsz", "23 zł"],
+  ["Pielmieni", "mięso wieprzowo-wołowe", "24 zł"],
+  ["Naleśniki z twarogiem", "na słodko", "18 zł"],
+];
+
+const dailyMenu = [
+  ["Zupa dnia", "Zapytaj na miejscu o dzisiejszą propozycję.", "—"],
+  ["Danie dnia", "Codziennie inne domowe danie obiadowe.", "—"],
+];
+---
+
+<Layout title="Domowe Jedzenie">
+  <header class="hero">
+    <nav aria-label="Główna nawigacja">
+      <a class="logo" href="/">Domowe<br />Jedzenie</a>
+      <div class="links">
+        <a href="#menu">Menu</a>
+        <a href="#o-nas">O nas</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Polskie i ukraińskie smaki</p>
+      <h1>Prosto.<br />Domowo.<br />Pysznie.</h1>
+      <a class="button" href="#menu">Zobacz menu</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="o-nas" class="intro">
+      <p class="eyebrow">O nas</p>
+      <h2>Domowe jedzenie,<br />codziennie.</h2>
+      <p>
+        Gotujemy pierogi, pielmieni i naleśniki z różnymi farszami. Wpadnij na
+        świeży obiad lub zabierz nasze wyroby do domu w wersji mrożonej.
+      </p>
+    </section>
+
+    <section id="menu" class="menu">
+      <div class="section-heading">
+        <p class="eyebrow">Menu</p>
+        <h2>Pierogi, pielmieni<br />i naleśniki</h2>
+      </div>
+      <p class="note">
+        Pierogi i naleśniki dostępne świeże lub mrożone. Pielmieni podajemy
+        gotowane lub smażone.
+      </p>
+      <div class="menu-list">
+        {dumplings.map(([name, description, price]) => (
+          <article>
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </div>
+            <strong>{price}</strong>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="daily">
+      <div class="section-heading">
+        <p class="eyebrow">Codziennie inaczej</p>
+        <h2>Dzisiejszy obiad</h2>
+      </div>
+      <div class="menu-list">
+        {dailyMenu.map(([name, description, price]) => (
+          <article>
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </div>
+            <strong>{price}</strong>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakt">
+    <div>
+      <p class="eyebrow">Kontakt</p>
+      <h2>Zapraszamy!</h2>
+    </div>
+    <address>
+      <p>Adres restauracji</p>
+      <p><a href="tel:+48000000000">+48 000 000 000</a></p>
+      <p><a href="mailto:kontakt@domowejedzenie.pl">kontakt@domowejedzenie.pl</a></p>
+    </address>
+    <p class="hours">Godziny otwarcia<br />pon.–sob. 10:00–18:00</p>
+  </footer>
+</Layout>
+
+<style>
+  .hero,
+  main,
+  footer {
+    padding-inline: max(1.5rem, calc((100vw - 68rem) / 2));
+  }
+
+  .hero {
+    min-height: 37rem;
+    display: flex;
+    flex-direction: column;
+    background: #111;
+    color: #fff;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-block: 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 0.95;
+    text-decoration: none;
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .links a {
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .hero-content {
+    margin-block: auto;
+    padding-block: 5rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  h1,
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 0.95;
+  }
+
+  h1 {
+    margin-bottom: 2.5rem;
+    font-size: clamp(4rem, 12vw, 8rem);
+  }
+
+  h2 {
+    margin-bottom: 2rem;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .button {
+    display: inline-block;
+    border: 1px solid #fff;
+    padding: 0.8rem 1.1rem;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  section {
+    padding-block: 6rem;
+  }
+
+  .intro {
+    max-width: 45rem;
+  }
+
+  .intro > p:last-child {
+    max-width: 34rem;
+    font-size: 1.15rem;
+  }
+
+  .menu {
+    border-top: 1px solid #111;
+  }
+
+  .section-heading {
+    margin-bottom: 3rem;
+  }
+
+  .note {
+    max-width: 35rem;
+    margin-bottom: 2rem;
+  }
+
+  .menu-list {
+    border-top: 1px solid #111;
+  }
+
+  article {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid #111;
+  }
+
+  article h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  article p {
+    margin-bottom: 0;
+    color: #444;
+  }
+
+  article strong {
+    white-space: nowrap;
+  }
+
+  .daily {
+    background: #efefeb;
+    margin-inline: calc(-1 * max(1.5rem, calc((100vw - 68rem) / 2)));
+    padding-inline: max(1.5rem, calc((100vw - 68rem) / 2));
+  }
+
+  footer {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    padding-block: 5rem;
+    background: #111;
+    color: #fff;
+  }
+
+  footer h2 {
+    margin-bottom: 0;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  address p,
+  .hours {
+    margin-bottom: 0.45rem;
+  }
+
+  @media (max-width: 38rem) {
+    .links {
+      gap: 0.6rem;
+    }
+
+    section {
+      padding-block: 4rem;
+    }
+
+    footer {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>
