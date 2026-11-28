@@ -4,12 +4,13 @@ DomoweJedzenie is a small restaurant serving Polish and Ukrainian food. Its core
 
 # Initial website
 
-The initial website is a simple static Astro website hosted on a small DigitalOcean VPS. Astro builds the site into static files, which Nginx serves directly.
+The initial website is a simple, single-page static Astro website hosted on a small DigitalOcean VPS. Astro builds the site into static files, which Nginx serves directly.
 
 It must include:
 
 - a short description of the restaurant;
 - a menu with prices;
+- separate menu categories, switchable on one page using equally sized tabs, with the daily lunch menu shown first by default;
 - the dumpling options and their available preparation methods;
 - a daily-menu section for lunches, soups, and main courses;
 - contact information.
@@ -23,6 +24,8 @@ A backend may be added later for functionality such as managing the daily menu. 
 # Style
 
 The visual style is simple, mostly black and white, and focused on clear, easy-to-read menu information.
+
+A logo will be added to the site. Every menu item requires its own square food photograph.
 
 # Initial infrastructure
 

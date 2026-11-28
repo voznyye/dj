@@ -1,0 +1,165 @@
+---
+import { menuCategories, menuItems } from "../data/menu";
+---
+
+<div class="tabs" role="tablist" aria-label="Kategorie menu">
+  {
+    menuCategories.map(({ slug, label }) => (
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${slug}`}
+        aria-controls={`panel-${slug}`}
+        aria-selected={slug === "dnia" ? "true" : "false"}
+        data-menu-tab={slug}
+      >
+        {label}
+      </button>
+    ))
+  }
+</div>
+
+{
+  menuCategories.map(({ slug, label }) => (
+    <section
+      role="tabpanel"
+      id={`panel-${slug}`}
+      aria-labelledby={`tab-${slug}`}
+      hidden={slug !== "dnia"}
+      data-menu-panel={slug}
+    >
+      <h3 class="screen-reader-text">{label}</h3>
+      <div class="menu-list">
+        {menuItems[slug].map(([name, description, price]) => (
+          <article>
+            <img
+              class="dish-image"
+              src="/menu-placeholder.svg"
+              alt={`Miejsce na zdjęcie: ${name}`}
+            />
+            <div>
+              <h3>{name}</h3>
+              <p>{description}</p>
+            </div>
+            <strong>{price}</strong>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))
+}
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-menu-tab]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-menu-panel]");
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      const selected = tab.dataset.menuTab;
+
+      for (const currentTab of tabs) {
+        currentTab.setAttribute(
+          "aria-selected",
+          String(currentTab === tab),
+        );
+      }
+
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.menuPanel !== selected;
+      }
+    });
+  }
+</script>
+
+<style>
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    max-width: 42rem;
+    margin-bottom: 2.5rem;
+  }
+
+  button {
+    border: 1px solid var(--graphite);
+    border-radius: 0;
+    padding: 0.65rem 0.9rem;
+    background: var(--paper);
+    color: var(--graphite);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  button[aria-selected="true"],
+  button:hover {
+    background: var(--graphite);
+    color: var(--paper);
+  }
+
+  .menu-list {
+    border-top: 1px solid var(--graphite);
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--graphite);
+  }
+
+  .dish-image {
+    display: block;
+    width: 5rem;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  article h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.05rem;
+  }
+
+  article p {
+    margin-bottom: 0;
+    color: var(--muted);
+  }
+
+  article strong {
+    white-space: nowrap;
+  }
+
+  .screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 38rem) {
+    article {
+      grid-template-columns: 4rem 1fr auto;
+    }
+
+    .dish-image {
+      width: 4rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

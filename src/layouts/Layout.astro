@@ -24,9 +24,12 @@ const { title } = Astro.props;
 
 <style is:global>
   :root {
+    --paper: #f5f3ee;
+    --graphite: #111;
+    --muted: #62615d;
     font-family: Arial, Helvetica, sans-serif;
-    color: #111;
-    background: #fff;
+    color: var(--graphite);
+    background: var(--paper);
     line-height: 1.5;
   }
 
