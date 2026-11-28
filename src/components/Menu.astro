@@ -151,6 +151,7 @@ const menuGroups = [
     const menuRect = menuSection.getBoundingClientRect();
     const tabsRect = menuTabs.getBoundingClientRect();
     backToMenu.hidden =
+      window.innerWidth > 640 ||
       tabsRect.bottom > 0 ||
       menuRect.bottom <= window.innerHeight;
   };

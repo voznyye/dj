@@ -5,22 +5,24 @@ import Menu from "../components/Menu.astro";
 
 <Layout title="Domowe Jedzenie">
   <header class="hero">
-    <nav aria-label="Główna nawigacja" data-pl-aria="Główna nawigacja" data-en-aria="Main navigation">
-      <a class="logo" href="/" aria-label="Domowe Jedzenie">
-        <span>Domowe Jedzenie</span>
-      </a>
-      <div class="links">
-        <a href="#menu">Menu</a>
-        <a href="#o-nas" data-pl="O nas" data-en="About us">O nas</a>
-        <a href="#dostawa" data-pl="Dostawa" data-en="Delivery">Dostawa</a>
-        <a href="#kontakt" data-pl="Kontakt" data-en="Contact">Kontakt</a>
-      </div>
-      <div class="language-switch" aria-label="Language">
-        <button type="button" data-language="pl" aria-pressed="true">PL</button>
-        <span aria-hidden="true">|</span>
-        <button type="button" data-language="en" aria-pressed="false">EN</button>
-      </div>
-    </nav>
+    <div class="nav-placeholder">
+      <nav aria-label="Główna nawigacja" data-pl-aria="Główna nawigacja" data-en-aria="Main navigation">
+        <a class="logo" href="/" aria-label="Domowe Jedzenie">
+          <span>Domowe Jedzenie</span>
+        </a>
+        <div class="links">
+          <a href="#menu">Menu</a>
+          <a href="#o-nas" data-pl="O nas" data-en="About us">O nas</a>
+          <a href="#dostawa" data-pl="Dostawa" data-en="Delivery">Dostawa</a>
+          <a href="#kontakt" data-pl="Kontakt" data-en="Contact">Kontakt</a>
+        </div>
+        <div class="language-switch" aria-label="Language">
+          <button type="button" data-language="pl" aria-pressed="true">PL</button>
+          <span aria-hidden="true">|</span>
+          <button type="button" data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
     <div class="hero-content">
       <h1 data-pl="Pyszne, jak w domu" data-en="Delicious, just like home">Pyszne, jak w domu</h1>
     </div>
@@ -85,6 +87,17 @@ import Menu from "../components/Menu.astro";
 </Layout>
 
 <script>
+  const primaryNav = document.querySelector<HTMLElement>(".nav-placeholder nav");
+  const updatePrimaryNav = () => {
+    primaryNav?.classList.toggle(
+      "is-pinned",
+      window.innerWidth > 640 && window.scrollY > 0,
+    );
+  };
+  window.addEventListener("scroll", updatePrimaryNav, { passive: true });
+  window.addEventListener("resize", updatePrimaryNav);
+  updatePrimaryNav();
+
   const addressMapLink = document.querySelector<HTMLAnchorElement>("#address-map-link");
   const mapAppChooser = document.querySelector<HTMLDialogElement>("#map-app-chooser");
   addressMapLink?.addEventListener("click", (event) => {
@@ -122,6 +135,18 @@ import Menu from "../components/Menu.astro";
     flex-wrap: nowrap;
     gap: 1rem;
     padding-block: 1.5rem;
+  }
+
+  @media (min-width: 40.01rem) {
+    nav.is-pinned {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      padding-inline: max(1.5rem, calc((100vw - 68rem) / 2));
+      background: rgb(17 17 17 / 90%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
   }
 
   .logo {
