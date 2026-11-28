@@ -6,7 +6,7 @@ import Menu from "../components/Menu.astro";
 <Layout title="Domowe Jedzenie">
   <header class="hero">
     <div class="nav-placeholder">
-      <nav aria-label="Główna nawigacja" data-pl-aria="Główna nawigacja" data-en-aria="Main navigation">
+      <nav class="is-pinned" aria-label="Główna nawigacja" data-pl-aria="Główna nawigacja" data-en-aria="Main navigation">
         <a class="logo" href="/" aria-label="Domowe Jedzenie">
           <span>Domowe Jedzenie</span>
         </a>
@@ -79,20 +79,6 @@ import Menu from "../components/Menu.astro";
   </footer>
 </Layout>
 
-<script>
-  const primaryNav = document.querySelector<HTMLElement>(".nav-placeholder nav");
-  const updatePrimaryNav = () => {
-    primaryNav?.classList.toggle(
-      "is-pinned",
-      window.innerWidth > 640 && window.scrollY > 0,
-    );
-  };
-  window.addEventListener("scroll", updatePrimaryNav, { passive: true });
-  window.addEventListener("resize", updatePrimaryNav);
-  updatePrimaryNav();
-
-</script>
-
 <style>
   .hero,
   main,
@@ -106,6 +92,10 @@ import Menu from "../components/Menu.astro";
     flex-direction: column;
     background: var(--graphite);
     color: var(--paper);
+  }
+
+  .nav-placeholder {
+    min-height: 6rem;
   }
 
   nav {
