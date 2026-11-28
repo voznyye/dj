@@ -135,9 +135,25 @@ const menuGroups = [
   ))
 }
 
+<a class="back-to-menu" href="#menu" data-pl="↑ Początek menu" data-en="↑ Back to menu" hidden>
+  ↑ Początek menu
+</a>
+
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-menu-tab]");
   const panels = document.querySelectorAll<HTMLElement>("[data-menu-panel]");
+  const backToMenu = document.querySelector<HTMLAnchorElement>(".back-to-menu");
+  const menuSection = document.querySelector<HTMLElement>("#menu");
+
+  const updateBackToMenu = () => {
+    if (!backToMenu || !menuSection) return;
+    const menuTop = menuSection.getBoundingClientRect().top + window.scrollY;
+    backToMenu.hidden = window.innerWidth > 640 || window.scrollY <= menuTop + 300;
+  };
+
+  window.addEventListener("scroll", updateBackToMenu, { passive: true });
+  window.addEventListener("resize", updateBackToMenu);
+  updateBackToMenu();
 
   const updateLanguage = (language: "pl" | "en") => {
     document.documentElement.lang = language;
@@ -314,6 +330,32 @@ const menuGroups = [
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+  }
+
+  .back-to-menu {
+    display: none;
+  }
+
+  @media (max-width: 40rem) {
+    .back-to-menu:not([hidden]) {
+      position: fixed;
+      z-index: 10;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      border: 1px solid var(--paper);
+      border-radius: 999px;
+      padding: 0.65rem 1rem;
+      background: var(--graphite);
+      color: var(--paper);
+      box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
   }
 
   @media (max-width: 38rem) {
