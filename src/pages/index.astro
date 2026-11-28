@@ -5,28 +5,32 @@ import Menu from "../components/Menu.astro";
 
 <Layout title="Domowe Jedzenie">
   <header class="hero">
-    <nav aria-label="Główna nawigacja">
+    <nav aria-label="Główna nawigacja" data-pl-aria="Główna nawigacja" data-en-aria="Main navigation">
       <a class="logo" href="/" aria-label="Domowe Jedzenie">
-        <img src="/logo-placeholder.svg" alt="Miejsce na logo Domowe Jedzenie" />
+        <span>Domowe Jedzenie</span>
       </a>
       <div class="links">
         <a href="#menu">Menu</a>
-        <a href="#o-nas">O nas</a>
-        <a href="#kontakt">Kontakt</a>
+        <a href="#o-nas" data-pl="O nas" data-en="About us">O nas</a>
+        <a href="#kontakt" data-pl="Kontakt" data-en="Contact">Kontakt</a>
+      </div>
+      <div class="language-switch" aria-label="Language">
+        <button type="button" data-language="pl" aria-pressed="true">PL</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
       </div>
     </nav>
     <div class="hero-content">
-      <p class="eyebrow">Polskie i ukraińskie smaki</p>
-      <h1>Prosto.<br />Domowo.<br />Pysznie.</h1>
-      <a class="button" href="#menu">Zobacz menu</a>
+      <h1 data-pl="Pyszne, jak w domu" data-en="Delicious, just like home">Pyszne, jak w domu</h1>
+      <a class="button" href="#menu" data-pl="Zobacz menu" data-en="View menu">Zobacz menu</a>
     </div>
   </header>
 
   <main>
     <section id="o-nas" class="intro">
-      <p class="eyebrow">O nas</p>
-      <h2>Domowe jedzenie,<br />codziennie.</h2>
-      <p>
+      <p class="eyebrow" data-pl="O nas" data-en="About us">O nas</p>
+      <h2 data-pl="Domowe jedzenie,<br>codziennie." data-en="Homemade food,<br>every day.">Domowe jedzenie,<br />codziennie.</h2>
+      <p data-pl="Gotujemy pierogi, pielmieni i naleśniki z różnymi farszami. Wpadnij na świeży obiad lub zabierz nasze wyroby do domu w wersji mrożonej." data-en="We make pierogi, pelmeni, and pancakes with a variety of fillings. Stop by for a fresh meal or take our products home frozen.">
         Gotujemy pierogi, pielmieni i naleśniki z różnymi farszami. Wpadnij na
         świeży obiad lub zabierz nasze wyroby do domu w wersji mrożonej.
       </p>
@@ -35,24 +39,26 @@ import Menu from "../components/Menu.astro";
     <section id="menu" class="menu">
       <div class="section-heading">
         <p class="eyebrow">Menu</p>
-        <h2>Pierogi, pielmieni<br />i naleśniki</h2>
+        <h2 data-pl="Pierogi, pielmieni<br>i naleśniki" data-en="Pierogi, pelmeni<br>and pancakes">Pierogi, pielmieni<br />i naleśniki</h2>
       </div>
-      <p class="note">Zacznij od dzisiejszego menu lub wybierz kategorię.</p>
+      <p class="note" data-pl="Zacznij od dzisiejszego menu lub wybierz kategorię." data-en="Start with today's menu or choose a category.">Zacznij od dzisiejszego menu lub wybierz kategorię.</p>
       <Menu />
     </section>
   </main>
 
   <footer id="kontakt">
     <div>
-      <p class="eyebrow">Kontakt</p>
-      <h2>Zapraszamy!</h2>
+      <h2 data-pl="Zapraszamy!" data-en="Come visit us!">Zapraszamy!</h2>
     </div>
     <address>
-      <p>Adres restauracji</p>
-      <p><a href="tel:+48000000000">+48 000 000 000</a></p>
-      <p><a href="mailto:kontakt@domowejedzenie.pl">kontakt@domowejedzenie.pl</a></p>
+      <p data-pl="Izy Zilinskiej 32/9, 96-300 Żyrardów, Polska" data-en="Izy Zilinskiej 32/9, 96-300 Żyrardów, Poland">Izy Zilinskiej 32/9, 96-300 Żyrardów, Polska</p>
+      <p><a href="tel:+48571909999">+48 571 909 999</a></p>
+      <p><a href="mailto:kontakt@domowejedzenie.com">kontakt@domowejedzenie.com</a></p>
     </address>
-    <p class="hours">Godziny otwarcia<br />pon.–sob. 10:00–18:00</p>
+    <div class="contact-item">
+      <h3 data-pl="Godziny otwarcia" data-en="Opening hours">Godziny otwarcia</h3>
+      <p class="hours" data-pl="pon.–pt. 10:00–19:00<br>sob. 10:00–15:00<br>niedz. nieczynne" data-en="Mon–Fri 10:00–19:00<br>Sat 10:00–15:00<br>Sun closed">pon.–pt. 10:00–19:00<br />sob. 10:00–15:00<br />niedz. nieczynne</p>
+    </div>
   </footer>
 </Layout>
 
@@ -64,7 +70,7 @@ import Menu from "../components/Menu.astro";
   }
 
   .hero {
-    min-height: 37rem;
+    min-height: 26rem;
     display: flex;
     flex-direction: column;
     background: var(--graphite);
@@ -74,29 +80,58 @@ import Menu from "../components/Menu.astro";
   nav {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1rem;
     padding-block: 1.5rem;
   }
 
   .logo {
+    font-family: "Roboto", "Helvetica Neue", Arial, sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.055em;
+    line-height: 1;
+    white-space: nowrap;
     text-decoration: none;
-  }
-
-  .logo img {
-    display: block;
-    width: 8.5rem;
-    height: auto;
   }
 
   .links {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .language-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .language-switch button {
+    border: 1px solid rgb(245 243 238 / 55%);
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .language-switch button[aria-pressed="true"],
+  .language-switch button:hover {
+    background: var(--paper);
+    color: var(--graphite);
   }
 
   .links a {
     border: 1px solid rgb(245 243 238 / 55%);
-    padding: 0.45rem 0.7rem;
-    font-size: 0.9rem;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
     text-decoration: none;
   }
 
@@ -108,7 +143,7 @@ import Menu from "../components/Menu.astro";
 
   .hero-content {
     margin-block: auto;
-    padding-block: 5rem;
+    padding-block: 2.5rem;
   }
 
   .eyebrow {
@@ -134,13 +169,15 @@ import Menu from "../components/Menu.astro";
   }
 
   h1 {
-    margin-bottom: 2.5rem;
-    font-size: clamp(4rem, 12vw, 8rem);
+    margin-bottom: 2rem;
+    font-size: clamp(1.5rem, 7.5vw, 7rem);
+    text-wrap: balance;
   }
 
   h2 {
     margin-bottom: 2rem;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: clamp(2rem, 6vw, 4.5rem);
+    text-wrap: balance;
   }
 
   .button {
@@ -197,12 +234,18 @@ import Menu from "../components/Menu.astro";
     color: var(--paper);
   }
 
+  footer > * {
+    min-width: 0;
+  }
+
   footer h2 {
     margin-bottom: 0;
+    font-size: clamp(2.5rem, 7vw, 6rem);
   }
 
   address {
     font-style: normal;
+    overflow-wrap: anywhere;
   }
 
   address p,
@@ -210,18 +253,89 @@ import Menu from "../components/Menu.astro";
     margin-bottom: 0.45rem;
   }
 
-  @media (max-width: 38rem) {
+  @media (max-width: 40rem) {
+    nav {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      padding-block: 1.25rem;
+    }
+
+    .logo {
+      grid-column: 1;
+      grid-row: 1;
+      font-size: clamp(1.5rem, 7vw, 2.25rem);
+    }
+
+    .language-switch {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    .language-switch button {
+      min-width: 2.25rem;
+      min-height: 2.5rem;
+    }
+
     .links {
-      gap: 0.6rem;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      gap: 0.5rem;
+    }
+
+    .links a {
+      display: inline-flex;
+      flex: 1 1 0;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.4rem;
+      font-size: 0.85rem;
     }
 
     section {
       padding-block: 4rem;
     }
+  }
 
+  @media (max-width: 64rem) {
+    footer {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    footer > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 38rem) {
     footer {
       grid-template-columns: 1fr;
       gap: 1rem;
+    }
+
+    footer > :first-child {
+      grid-column: auto;
+    }
+  }
+
+  @media (max-width: 19.99rem) {
+    nav {
+      gap: 0.5rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+    }
+
+    .language-switch {
+      gap: 0.125rem;
+    }
+
+    .language-switch button {
+      min-width: 2rem;
+      min-height: 2.25rem;
     }
   }
 </style>

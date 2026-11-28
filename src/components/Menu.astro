@@ -13,14 +13,14 @@ import { menuCategories, menuItems } from "../data/menu";
         aria-selected={slug === "dnia" ? "true" : "false"}
         data-menu-tab={slug}
       >
-        {label}
+        <span data-pl={label[0]} data-en={label[1]}>{label[0]}</span>
       </button>
     ))
   }
 </div>
 
 {
-  menuCategories.map(({ slug, label }) => (
+  menuCategories.map(({ slug, label, description }) => (
     <section
       role="tabpanel"
       id={`panel-${slug}`}
@@ -28,18 +28,19 @@ import { menuCategories, menuItems } from "../data/menu";
       hidden={slug !== "dnia"}
       data-menu-panel={slug}
     >
-      <h3 class="screen-reader-text">{label}</h3>
+      <h3 class="screen-reader-text" data-pl={label[0]} data-en={label[1]}>{label[0]}</h3>
+      <p class="category-description" data-pl={description[0]} data-en={description[1]}>{description[0]}</p>
       <div class="menu-list">
-        {menuItems[slug].map(([name, description, price]) => (
+        {menuItems[slug].map(({ name, description, price }) => (
           <article>
             <img
               class="dish-image"
               src="/menu-placeholder.svg"
-              alt={`Miejsce na zdjęcie: ${name}`}
+              alt={`Miejsce na zdjęcie: ${name[0]}`}
             />
             <div>
-              <h3>{name}</h3>
-              <p>{description}</p>
+              <h3 data-pl={name[0]} data-en={name[1]}>{name[0]}</h3>
+              <p data-pl={description[0]} data-en={description[1]}>{description[0]}</p>
             </div>
             <strong>{price}</strong>
           </article>
@@ -52,6 +53,23 @@ import { menuCategories, menuItems } from "../data/menu";
 <script>
   const tabs = document.querySelectorAll<HTMLButtonElement>("[data-menu-tab]");
   const panels = document.querySelectorAll<HTMLElement>("[data-menu-panel]");
+
+  const updateLanguage = (language: "pl" | "en") => {
+    document.documentElement.lang = language;
+    document.querySelectorAll<HTMLElement>("[data-pl][data-en]").forEach((element) => {
+      element.innerHTML = element.dataset[language] ?? "";
+    });
+  };
+
+  document.querySelectorAll<HTMLButtonElement>("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const language = button.dataset.language as "pl" | "en";
+      updateLanguage(language);
+      document.querySelectorAll("[data-language]").forEach((languageButton) => {
+        languageButton.setAttribute("aria-pressed", String(languageButton === button));
+      });
+    });
+  });
 
   for (const tab of tabs) {
     tab.addEventListener("click", () => {
@@ -83,6 +101,7 @@ import { menuCategories, menuItems } from "../data/menu";
   button {
     border: 1px solid var(--graphite);
     border-radius: 0;
+    min-height: 2.75rem;
     padding: 0.65rem 0.9rem;
     background: var(--paper);
     color: var(--graphite);
@@ -101,6 +120,10 @@ import { menuCategories, menuItems } from "../data/menu";
 
   .menu-list {
     border-top: 1px solid var(--graphite);
+  }
+
+  .category-description {
+    margin-bottom: 1.5rem;
   }
 
   article {
@@ -150,6 +173,7 @@ import { menuCategories, menuItems } from "../data/menu";
   @media (max-width: 38rem) {
     article {
       grid-template-columns: 4rem 1fr auto;
+      gap: 0.75rem;
     }
 
     .dish-image {
@@ -157,9 +181,29 @@ import { menuCategories, menuItems } from "../data/menu";
     }
   }
 
-  @media (max-width: 30rem) {
+  @media (max-width: 36rem) {
     .tabs {
       grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    article {
+      grid-template-columns: 3.5rem 1fr auto;
+      gap: 0.75rem;
+      padding-block: 1rem;
+    }
+
+    .dish-image {
+      width: 3.5rem;
+    }
+
+    article h3 {
+      font-size: 1rem;
+    }
+
+    article p {
+      font-size: 0.9rem;
     }
   }
 </style>
