@@ -103,9 +103,154 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 
   body {
     margin: 0;
+    cursor: url("/fork-cursor.svg") 8 5, url("/fork-cursor.png") 8 5, auto;
   }
 
   a {
     color: inherit;
   }
+
+  button,
+  a,
+  [role="tab"] {
+    cursor: url("/fork-cursor.svg") 8 5, url("/fork-cursor.png") 8 5, auto !important;
+  }
+
+  button:hover,
+  a:hover,
+  [role="tab"]:hover {
+    cursor: url("/fork-pierce.svg") 25 7, url("/fork-pierce.png") 25 7, auto !important;
+  }
+
+  html.fork-cursor-active button:hover {
+    cursor: none !important;
+  }
+
+  .fork-cursor-overlay {
+    position: fixed;
+    z-index: 1000;
+    display: none;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .fork-cursor-overlay.is-visible {
+    display: block;
+  }
+
+  .fork-cursor-overlay.is-diving {
+    animation: fork-dive 220ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  }
+
+  .fork-cursor-overlay.is-clicking {
+    animation: fork-click-dive 260ms cubic-bezier(0.18, 0.8, 0.25, 1);
+  }
+
+  @keyframes fork-dive {
+    0% { transform: translateY(-5px); }
+    55% { transform: translateY(7px); }
+    100% { transform: translateY(2px); }
+  }
+
+  @keyframes fork-click-dive {
+    0% { transform: translateY(1px); }
+    45% { transform: translateY(13px); }
+    75% { transform: translateY(8px); }
+    100% { transform: translateY(2px); }
+  }
+
+  button {
+    position: relative;
+    transition: transform 130ms ease, box-shadow 130ms ease;
+  }
+
+  button.is-piercing {
+    transform: translateY(3px) scale(0.985);
+    box-shadow: inset 0 3px 7px rgb(48 32 24 / 24%);
+  }
+
+  button:active {
+    transform: translateY(5px) scale(0.97);
+    box-shadow: inset 0 5px 10px rgb(48 32 24 / 30%);
+  }
+
+  button.is-clicked {
+    transform: translateY(6px) scale(0.97);
+    box-shadow: inset 0 5px 10px rgb(48 32 24 / 30%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+    .fork-cursor-overlay.is-diving,
+    .fork-cursor-overlay.is-clicking { animation: none; }
+  }
 </style>
+
+<script>
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const forkCursor = document.createElement("img");
+    const initialDevicePixelRatio = window.devicePixelRatio || 1;
+    const initialViewportScale = window.visualViewport?.scale || 1;
+    forkCursor.className = "fork-cursor-overlay";
+    forkCursor.src = "/fork-pierce.svg";
+    forkCursor.alt = "";
+    forkCursor.setAttribute("aria-hidden", "true");
+    document.body.append(forkCursor);
+
+    const positionForkCursor = (event: PointerEvent) => {
+      const scale =
+        ((window.devicePixelRatio || 1) / initialDevicePixelRatio) *
+        ((window.visualViewport?.scale || 1) / initialViewportScale);
+      forkCursor.style.setProperty("--cursor-scale", String(scale));
+      forkCursor.style.width = `${32 * scale}px`;
+      forkCursor.style.height = `${32 * scale}px`;
+      forkCursor.style.left = `${event.clientX - 25 * scale}px`;
+      forkCursor.style.top = `${event.clientY - 7 * scale}px`;
+    };
+
+    document.querySelectorAll<HTMLButtonElement>("button").forEach((button) => {
+      button.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+        document.documentElement.classList.add("fork-cursor-active");
+        forkCursor.classList.remove("is-diving");
+        forkCursor.classList.add("is-visible");
+        positionForkCursor(event);
+        void forkCursor.offsetWidth;
+        forkCursor.classList.add("is-diving");
+        button.classList.add("is-piercing");
+      });
+      button.addEventListener("pointermove", (event) => {
+        if (!forkCursor.classList.contains("is-visible")) return;
+        positionForkCursor(event);
+      });
+      button.addEventListener("pointerleave", () => {
+        forkCursor.classList.remove("is-visible", "is-diving", "is-clicking");
+        button.classList.remove("is-piercing");
+        button.classList.remove("is-clicked");
+        document.documentElement.classList.remove("fork-cursor-active");
+      });
+      button.addEventListener("pointerdown", () => {
+        button.classList.add("is-clicked");
+        if (forkCursor.classList.contains("is-visible")) {
+          forkCursor.classList.remove("is-diving");
+          forkCursor.classList.add("is-clicking");
+        }
+      });
+    });
+
+    document.addEventListener("pointerup", () => {
+      forkCursor.classList.remove("is-clicking");
+      document.querySelectorAll<HTMLButtonElement>("button.is-clicked").forEach((button) => {
+        button.classList.remove("is-clicked");
+      });
+    });
+    document.addEventListener("pointercancel", () => {
+      forkCursor.classList.remove("is-clicking");
+      document.querySelectorAll<HTMLButtonElement>("button.is-clicked").forEach((button) => {
+        button.classList.remove("is-clicked");
+      });
+    });
+  }
+</script>
