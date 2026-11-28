@@ -54,14 +54,15 @@ export const menuCategories: MenuCategory[] = [
   {
     slug: "dnia",
     label: ["Menu główne", "Main menu"],
-    description: [
-      "Codziennie świeże zupy i domowe dania.",
-      "Fresh soups and homemade dishes every day.",
-    ],
+    description: ["", ""],
     sections: [
       {
         id: "prepared",
-        label: ["Na miejscu", "Dine in"],
+        label: ["Codziennie nowe danie dnia", "A new daily dish every day"],
+        note: [
+          "Danie dnia: zupa + drugie danie.",
+          "Daily dish: soup + second course.",
+        ],
         items: [
           menuItem(
             ["Danie dnia", "Dish of the day"],
@@ -74,8 +75,8 @@ export const menuCategories: MenuCategory[] = [
           menuItem(
             ["Drugie danie", "Second course"],
             [
-              "Dodatkowa porcja dania dnia.",
-              "An extra portion of the dish of the day.",
+              "Samo drugie danie dnia.",
+              "Main course of the day only.",
             ],
             "24 zł",
           ),
@@ -410,7 +411,7 @@ export const menuCategories: MenuCategory[] = [
             "18 zł",
           ),
           menuItem(
-            ["Ser wiśnia", "Cheese and cherry"],
+            ["Ser i wiśnia", "Sweet cheese and cherry"],
             ["3 szt. · na słodko", "3 pcs · sweet"],
             "18 zł",
           ),

@@ -52,15 +52,15 @@ const menuGroups = [
         <div class="menu-section">
           {(sections.length > 1 || section.note) && (
             <div class="section-heading">
-              {(sections.length > 1 || slug === "nalesniki") && (
+              {(sections.length > 1 || slug === "nalesniki" || slug === "dnia") && (
                 <h4
-                  data-pl="Porcja na miejscu i mrożone"
-                  data-en="Prepared and frozen"
+                  data-pl={slug === "dnia" ? section.label[0] : "Porcja na miejscu i mrożone"}
+                  data-en={slug === "dnia" ? section.label[1] : "Prepared and frozen"}
                 >
-                  Porcja na miejscu i mrożone
+                  {slug === "dnia" ? section.label[0] : "Porcja na miejscu i mrożone"}
                 </h4>
               )}
-              {section.note && slug === "nalesniki" && (
+              {section.note && (slug === "nalesniki" || slug === "dnia") && (
                 <p class="section-note" data-pl={section.note[0]} data-en={section.note[1]}>{section.note[0]}</p>
               )}
               {sections.length > 1 && slug !== "nalesniki" && (
