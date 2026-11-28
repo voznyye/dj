@@ -53,7 +53,7 @@ import Menu from "../components/Menu.astro";
   <footer id="kontakt">
     <address>
       <h3 data-pl="Adres" data-en="Address">Adres</h3>
-      <p><a id="address-map-link" href="#map-app-chooser" data-pl="Izy Zilinskiej 32/9, 96-300 Żyrardów, Polska" data-en="Izy Zilinskiej 32/9, 96-300 Żyrardów, Poland">Izy Zilinskiej 32/9, 96-300 Żyrardów, Polska</a></p>
+      <p><a href="https://maps.google.com/?q=52.06687,20.438966" data-pl="Izy Zilinskiej 32/9, 96-300 Żyrardów, Polska" data-en="Izy Zilinskiej 32/9, 96-300 Żyrardów, Poland">Izy Zilinskiej 32/9, 96-300 Żyrardów, Polska</a></p>
       <p><a href="https://maps.app.goo.gl/cvwe79yA7LLcKxCj9" target="_blank" rel="noopener noreferrer">Google Maps</a></p>
     </address>
     <div class="contact-item">
@@ -77,13 +77,6 @@ import Menu from "../components/Menu.astro";
       <h2 data-pl="Zapraszamy!" data-en="Come visit us!">Zapraszamy!</h2>
     </div>
   </footer>
-  <dialog class="map-app-chooser" id="map-app-chooser" aria-labelledby="map-app-title">
-    <h2 id="map-app-title" data-pl="Otwórz adres w aplikacji" data-en="Open address in">Otwórz adres w aplikacji</h2>
-    <a href="https://maps.app.goo.gl/cvwe79yA7LLcKxCj9" target="_blank" rel="noopener noreferrer">Google Maps</a>
-    <a href="https://maps.apple.com/?q=Domowe%20Jedzenie&amp;ll=52.06687,20.438966" target="_blank" rel="noopener noreferrer">Apple Maps</a>
-    <a href="https://waze.com/ul?ll=52.06687%2C20.438966&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
-    <button type="button" data-pl="Anuluj" data-en="Cancel">Anuluj</button>
-  </dialog>
 </Layout>
 
 <script>
@@ -98,19 +91,6 @@ import Menu from "../components/Menu.astro";
   window.addEventListener("resize", updatePrimaryNav);
   updatePrimaryNav();
 
-  const addressMapLink = document.querySelector<HTMLAnchorElement>("#address-map-link");
-  const mapAppChooser = document.querySelector<HTMLDialogElement>("#map-app-chooser");
-  addressMapLink?.addEventListener("click", (event) => {
-    if (!mapAppChooser) return;
-    event.preventDefault();
-    mapAppChooser.showModal();
-  });
-  mapAppChooser?.querySelector("button")?.addEventListener("click", () => {
-    mapAppChooser.close();
-  });
-  mapAppChooser?.addEventListener("click", (event) => {
-    if (event.target === mapAppChooser) mapAppChooser.close();
-  });
 </script>
 
 <style>
@@ -333,41 +313,6 @@ import Menu from "../components/Menu.astro";
 
   .delivery-note {
     margin-top: 0.75rem;
-  }
-
-  .map-app-chooser {
-    width: min(24rem, calc(100% - 2rem));
-    border: 1px solid var(--graphite);
-    padding: 1.5rem;
-    background: var(--paper);
-    color: var(--graphite);
-  }
-
-  .map-app-chooser::backdrop {
-    background: rgb(0 0 0 / 55%);
-  }
-
-  .map-app-chooser h2 {
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-  }
-
-  .map-app-chooser a,
-  .map-app-chooser button {
-    display: block;
-    width: 100%;
-    margin-top: 0.5rem;
-    border: 1px solid var(--graphite);
-    padding: 0.75rem 1rem;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    text-decoration: none;
-  }
-
-  .map-app-chooser button {
-    cursor: pointer;
   }
 
   @media (max-width: 40rem) {
