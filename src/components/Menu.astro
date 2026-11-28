@@ -107,10 +107,10 @@ const menuGroups = [
                             <h3 data-pl={name[0]} data-en={name[1]}>{name[0]}</h3>
                             {sections.length > 1 && slug !== "nalesniki" ? (
                               <p
-                                data-pl={`${description[0]} — ${price}, mrożone — ${frozenPrice ?? "—"}`}
-                                data-en={`${description[1]} — ${price}, frozen — ${frozenPrice ?? "—"}`}
+                                data-pl={`${description[0]} — ${price}<br>500 g mrożone — ${frozenPrice ?? "—"}`}
+                                data-en={`${description[1]} — ${price}<br>500 g frozen — ${frozenPrice ?? "—"}`}
                               >
-                                {description[0]} — {price}, mrożone — {frozenPrice ?? "—"}
+                                {description[0]} — {price}<br />500 g mrożone — {frozenPrice ?? "—"}
                               </p>
                             ) : (
                               <p
