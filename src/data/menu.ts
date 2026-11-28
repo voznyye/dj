@@ -1,28 +1,441 @@
-export const menuItems = {
-  pierogi: [
-    { name: ["Pierogi ruskie", "Potato and cottage cheese pierogi"], description: ["ziemniaki, twaróg, cebula", "potato, cottage cheese, onion"], price: "22 zł" },
-    { name: ["Pierogi z mięsem", "Meat pierogi"], description: ["delikatne mięso, cebula", "seasoned meat, onion"], price: "24 zł" },
-    { name: ["Pierogi z kapustą i grzybami", "Cabbage and mushroom pierogi"], description: ["tradycyjny farsz", "traditional filling"], price: "23 zł" },
-  ],
-  pielmieni: [
-    { name: ["Pielmieni klasyczne", "Classic pelmeni"], description: ["mięso wieprzowo-wołowe", "pork and beef"], price: "24 zł" },
-    { name: ["Pielmieni smażone", "Fried pelmeni"], description: ["mięso wieprzowo-wołowe", "pork and beef"], price: "26 zł" },
-  ],
-  nalesniki: [
-    { name: ["Naleśniki z twarogiem", "Cottage cheese pancakes"], description: ["na słodko", "sweet"], price: "18 zł" },
-    { name: ["Naleśniki z mięsem", "Meat pancakes"], description: ["wytrawny farsz", "savory filling"], price: "21 zł" },
-  ],
-  dnia: [
-    { name: ["Zupa dnia", "Soup of the day"], description: ["Zapytaj na miejscu o dzisiejszą propozycję.", "Ask us about today's soup."], price: "—" },
-    { name: ["Danie dnia", "Lunch of the day"], description: ["Codziennie inne domowe danie obiadowe.", "A different homemade lunch every day."], price: "—" },
-  ],
-} as const;
+export type Localized = [string, string];
 
-export type MenuSlug = keyof typeof menuItems;
+export type MenuSlug = "dnia" | "pierogi" | "pielmieni" | "nalesniki";
 
-export const menuCategories: { slug: MenuSlug; label: [string, string]; description: [string, string] }[] = [
-  { slug: "dnia", label: ["Menu dnia", "Daily menu"], description: ["Zupy i dania główne zmieniają się każdego dnia.", "Soups and main courses change daily."] },
-  { slug: "pierogi", label: ["Pierogi", "Pierogi"], description: ["Dostępne świeże lub mrożone.", "Available fresh or frozen."] },
-  { slug: "pielmieni", label: ["Pielmieni", "Pelmeni"], description: ["Dostępne gotowane lub smażone.", "Available boiled or fried."] },
-  { slug: "nalesniki", label: ["Naleśniki", "Pancakes"], description: ["Domowe naleśniki z różnymi farszami.", "Homemade pancakes with a choice of fillings."] },
+export interface MenuItem {
+  name: Localized;
+  description: Localized;
+  price: string;
+  group: "na-slodko" | "wytrawne";
+}
+
+export interface MenuSection {
+  id: "prepared" | "frozen";
+  label: Localized;
+  note?: Localized;
+  items: MenuItem[];
+}
+
+export interface MenuCategory {
+  slug: MenuSlug;
+  label: Localized;
+  description: Localized;
+  sections: MenuSection[];
+}
+
+const menuItem = (
+  name: Localized,
+  description: Localized,
+  price: string,
+): MenuItem => ({
+  name,
+  description,
+  price,
+  group: sweetFillings.has(name[0]) ? "na-slodko" : "wytrawne",
+});
+
+const sweetFillings = new Set([
+  "Ser na słodko",
+  "Ser i jagoda",
+  "Jabłko i cynamon",
+  "Mix na słodko",
+  "Ser i wiśnia",
+  "Ser i malina",
+  "Ser i ananas",
+  "Ser i mango",
+  "Ser i banan",
+  "Ser słodko",
+]);
+
+const preparedLabel: Localized = ["Porcja na miejscu", "Prepared portion"];
+const frozenLabel: Localized = ["Mrożone — opakowanie 500 g", "Frozen — 500 g pack"];
+
+export const menuCategories: MenuCategory[] = [
+  {
+    slug: "dnia",
+    label: ["Menu główne", "Main menu"],
+    description: [
+      "Codziennie świeże zupy i domowe dania.",
+      "Fresh soups and homemade dishes every day.",
+    ],
+    sections: [
+      {
+        id: "prepared",
+        label: ["Na miejscu", "Dine in"],
+        items: [
+          menuItem(
+            ["Danie dnia", "Dish of the day"],
+            [
+              "Codziennie inne domowe danie obiadowe.",
+              "A different homemade main course every day.",
+            ],
+            "34 zł",
+          ),
+          menuItem(
+            ["Drugie danie", "Second course"],
+            [
+              "Dodatkowa porcja dania dnia.",
+              "An extra portion of the dish of the day.",
+            ],
+            "24 zł",
+          ),
+          menuItem(
+            ["Zupa", "Soup"],
+            ["Zapytaj o dzisiejszą zupę.", "Ask about today's soup."],
+            "12 zł",
+          ),
+          menuItem(
+            ["Rosół", "Broth"],
+            ["Domowy rosół.", "Homemade broth."],
+            "10 zł",
+          ),
+          menuItem(
+            ["Pielmieni w rosołku", "Pelmeni in broth"],
+            [
+              "Porcja pielmieni w domowym rosołku.",
+              "A portion of pelmeni in homemade broth.",
+            ],
+            "20 zł",
+          ),
+          menuItem(
+            ["Pielmieni mix w rosołku", "Mixed pelmeni in broth"],
+            [
+              "Różne rodzaje pielmieni w domowym rosołku.",
+              "A mix of pelmeni in homemade broth.",
+            ],
+            "24 zł",
+          ),
+          menuItem(
+            ["Opakowanie", "Takeaway packaging"],
+            ["Opakowanie na wynos.", "Container for takeaway orders."],
+            "1 zł",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pierogi",
+    label: ["Pierogi", "Pierogi"],
+    description: ["", ""],
+    sections: [
+      {
+        id: "prepared",
+        label: preparedLabel,
+        note: [
+          "Ceny za porcję. Smażenie +2 zł.",
+          "Prices per portion. Frying +2 zł.",
+        ],
+        items: [
+          menuItem(
+            ["Ziemniaki i boczek", "Potato and bacon"],
+            ["12 szt.", "12 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ziemniaki i pieczarki", "Potato and mushrooms"],
+            ["12 szt.", "12 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ziemniaki i kapusta", "Potato and cabbage"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(["Mięso", "Meat"], ["12 szt.", "12 pcs"], "22 zł"),
+          menuItem(
+            ["Ser, feta i szpinak", "Cheese, feta and spinach"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser i ziemniaki", "Cheese and potato"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser i kasza", "Cheese and buckwheat"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Kapusta i pieczarki", "Cabbage and mushrooms"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Mięso i pieczarki", "Meat and mushrooms"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(["Wątroba", "Liver"], ["12 szt.", "12 pcs"], "22 zł"),
+          menuItem(
+            ["Kasza, mięso i pieczarki", "Buckwheat, meat and mushrooms"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser, feta, szpinak i łosoś", "Cheese, feta, spinach and salmon"],
+            ["9 szt.", "9 pcs"],
+            "25 zł",
+          ),
+          menuItem(
+            ["Ser na słodko", "Sweet cheese"],
+            ["9 szt.", "9 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser i jagoda", "Cheese and blueberry"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Jabłko i cynamon", "Apple and cinnamon"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Mix na słodko", "Sweet mix"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i wiśnia", "Cheese and cherry"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i malina", "Cheese and raspberry"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i ananas", "Cheese and pineapple"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i mango", "Cheese and mango"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i banan", "Cheese and banana"],
+            ["9 szt.", "9 pcs"],
+            "24 zł",
+          ),
+        ],
+      },
+      {
+        id: "frozen",
+        label: frozenLabel,
+        note: [
+          "Ceny za opakowanie 500 g.",
+          "Prices per 500 g pack.",
+        ],
+        items: [
+          menuItem(
+            ["Ziemniaki i boczek", "Potato and bacon"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ziemniaki i pieczarki", "Potato and mushrooms"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ziemniaki i kapusta", "Potato and cabbage"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(["Mięso", "Meat"], ["500 g", "500 g"], "22 zł"),
+          menuItem(
+            ["Ser, feta i szpinak", "Cheese, feta and spinach"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser i ziemniaki", "Cheese and potato"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser i kasza", "Cheese and buckwheat"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Kapusta i pieczarki", "Cabbage and mushrooms"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Mięso i pieczarki", "Meat and mushrooms"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(["Wątroba", "Liver"], ["500 g", "500 g"], "22 zł"),
+          menuItem(
+            ["Kasza, mięso i pieczarki", "Buckwheat, meat and mushrooms"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Ser, feta, szpinak i łosoś", "Cheese, feta, spinach and salmon"],
+            ["500 g", "500 g"],
+            "25 zł",
+          ),
+          menuItem(
+            ["Ser na słodko", "Sweet cheese"],
+            ["500 g", "500 g"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Jabłko i cynamon", "Apple and cinnamon"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i jagoda", "Cheese and blueberry"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i wiśnia", "Cheese and cherry"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i ananas", "Cheese and pineapple"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i mango", "Cheese and mango"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i malina", "Cheese and raspberry"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+          menuItem(
+            ["Ser i banan", "Cheese and banana"],
+            ["500 g", "500 g"],
+            "24 zł",
+          ),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pielmieni",
+    label: ["Pielmieni", "Pelmeni"],
+    description: ["", ""],
+    sections: [
+      {
+        id: "prepared",
+        label: preparedLabel,
+        note: [
+          "Ceny za porcję. Smażenie +2 zł.",
+          "Prices per portion. Frying +2 zł.",
+        ],
+        items: [
+          menuItem(
+            ["Wieprzowina", "Pork"],
+            ["15 szt.", "15 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Kurczak", "Chicken"],
+            ["15 szt.", "15 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Wieprzowina i kurczak", "Pork and chicken"],
+            ["15 szt.", "15 pcs"],
+            "22 zł",
+          ),
+          menuItem(
+            ["Wieprzowina i wołowina", "Pork and beef"],
+            ["15 szt.", "15 pcs"],
+            "26 zł",
+          ),
+          menuItem(["Indyk", "Turkey"], ["15 szt.", "15 pcs"], "28 zł"),
+          menuItem(["Jagnięcina", "Lamb"], ["15 szt.", "15 pcs"], "34 zł"),
+        ],
+      },
+      {
+        id: "frozen",
+        label: frozenLabel,
+        note: [
+          "Ceny za opakowanie 500 g.",
+          "Prices per 500 g pack.",
+        ],
+        items: [
+          menuItem(["Wieprzowina", "Pork"], ["500 g", "500 g"], "28 zł"),
+          menuItem(["Kurczak", "Chicken"], ["500 g", "500 g"], "28 zł"),
+          menuItem(["Indyk", "Turkey"], ["500 g", "500 g"], "32 zł"),
+          menuItem(
+            ["Kurczak i wieprzowina", "Chicken and pork"],
+            ["500 g", "500 g"],
+            "28 zł",
+          ),
+          menuItem(
+            ["Wołowina i wieprzowina", "Beef and pork"],
+            ["500 g", "500 g"],
+            "30 zł",
+          ),
+          menuItem(["Mix", "Mix"], ["500 g", "500 g"], "30 zł"),
+          menuItem(["Jagnięcina", "Lamb"], ["500 g", "500 g"], "45 zł"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "nalesniki",
+    label: ["Naleśniki", "Pancakes"],
+    description: ["", ""],
+    sections: [
+      {
+        id: "prepared",
+        label: preparedLabel,
+        note: ["Cena za porcję 3 szt.", "Price per 3-piece portion."],
+        items: [
+          menuItem(
+            ["Ser słodko", "Sweet cheese"],
+            ["3 szt. · na słodko", "3 pcs · sweet"],
+            "18 zł",
+          ),
+          menuItem(
+            ["Ser wiśnia", "Cheese and cherry"],
+            ["3 szt. · na słodko", "3 pcs · sweet"],
+            "18 zł",
+          ),
+          menuItem(
+            ["Ser feta szpinak", "Cheese, feta and spinach"],
+            ["3 szt. · wytrawne", "3 pcs · savory"],
+            "21 zł",
+          ),
+          menuItem(
+            ["Ser szynka", "Cheese and ham"],
+            ["3 szt. · wytrawne", "3 pcs · savory"],
+            "21 zł",
+          ),
+          menuItem(
+            ["Mięso", "Meat"],
+            ["3 szt. · wytrawne", "3 pcs · savory"],
+            "21 zł",
+          ),
+          menuItem(
+            ["Ser mięso pieczarki", "Cheese, meat and mushrooms"],
+            ["3 szt. · wytrawne", "3 pcs · savory"],
+            "21 zł",
+          ),
+        ],
+      },
+    ],
+  },
 ];

@@ -1,5 +1,10 @@
 ---
-import { menuCategories, menuItems } from "../data/menu";
+import { menuCategories } from "../data/menu";
+
+const menuGroups = [
+  { id: "wytrawne", label: ["Wytrawne", "Savory"] },
+  { id: "na-slodko", label: ["Na słodko", "Sweet"] },
+] as const;
 ---
 
 <div class="tabs" role="tablist" aria-label="Kategorie menu">
@@ -20,7 +25,7 @@ import { menuCategories, menuItems } from "../data/menu";
 </div>
 
 {
-  menuCategories.map(({ slug, label, description }) => (
+  menuCategories.map(({ slug, label, description, sections }) => (
     <section
       role="tabpanel"
       id={`panel-${slug}`}
@@ -29,23 +34,103 @@ import { menuCategories, menuItems } from "../data/menu";
       data-menu-panel={slug}
     >
       <h3 class="screen-reader-text" data-pl={label[0]} data-en={label[1]}>{label[0]}</h3>
-      <p class="category-description" data-pl={description[0]} data-en={description[1]}>{description[0]}</p>
-      <div class="menu-list">
-        {menuItems[slug].map(({ name, description, price }) => (
-          <article>
-            <img
-              class="dish-image"
-              src="/menu-placeholder.svg"
-              alt={`Miejsce na zdjęcie: ${name[0]}`}
-            />
-            <div>
-              <h3 data-pl={name[0]} data-en={name[1]}>{name[0]}</h3>
-              <p data-pl={description[0]} data-en={description[1]}>{description[0]}</p>
+      {description[0] && (
+        <p class="category-description" data-pl={description[0]} data-en={description[1]}>{description[0]}</p>
+      )}
+      {(slug === "pierogi" || slug === "pielmieni" || slug === "nalesniki") && (
+        <nav class="quick-links" aria-label="Szybkie przejście" data-pl-aria="Szybkie przejście" data-en-aria="Quick links">
+          {menuGroups
+            .filter((group) => sections[0]?.items.some((item) => item.group === group.id))
+            .map((group) => (
+              <a href={`#${slug}-${group.id}`} data-pl={group.label[0]} data-en={group.label[1]}>{group.label[0]}</a>
+            ))}
+        </nav>
+      )}
+      {sections
+        .filter((section) => !(sections.length > 1 && slug !== "nalesniki" && section.id === "frozen"))
+        .map((section) => (
+        <div class="menu-section">
+          {(sections.length > 1 || section.note) && (
+            <div class="section-heading">
+              {(sections.length > 1 || slug === "nalesniki") && (
+                <h4
+                  data-pl="Porcja na miejscu i mrożone"
+                  data-en="Prepared and frozen"
+                >
+                  Porcja na miejscu i mrożone
+                </h4>
+              )}
+              {section.note && slug === "nalesniki" && (
+                <p class="section-note" data-pl={section.note[0]} data-en={section.note[1]}>{section.note[0]}</p>
+              )}
+              {sections.length > 1 && slug !== "nalesniki" && (
+                <p class="section-note"
+                  data-pl={`${section.note?.[0] ?? ""} ${sections[1].note?.[0] ?? ""}`}
+                  data-en={`${section.note?.[1] ?? ""} ${sections[1].note?.[1] ?? ""}`}
+                >
+                  {section.note?.[0]} {sections[1].note?.[0]}
+                </p>
+              )}
             </div>
-            <strong>{price}</strong>
-          </article>
-        ))}
-      </div>
+          )}
+          {slug === "dnia" ? (
+            <div class="menu-list">
+              {section.items.map(({ name, description, price }) => (
+                <article>
+                  <img class="dish-image" src="/menu-placeholder.svg" alt={`Miejsce na zdjęcie: ${name[0]}`} />
+                  <div>
+                    <h3 data-pl={name[0]} data-en={name[1]}>{name[0]}</h3>
+                    <p
+                      data-pl={`${description[0]} — ${price}`}
+                      data-en={`${description[1]} — ${price}`}
+                    >
+                      {description[0]} — {price}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            menuGroups.map((group) => {
+              const items = section.items.filter((item) => item.group === group.id);
+              if (items.length === 0) return null;
+              return (
+                <div class="menu-subsection">
+                  <h5 id={`${slug}-${group.id}`} data-pl={group.label[0]} data-en={group.label[1]}>{group.label[0]}</h5>
+                  <div class="menu-list">
+                    {items.map(({ name, description, price }) => {
+                      const frozenPrice = sections[1]?.items.find((item) => item.name[0] === name[0])?.price;
+                      return (
+                        <article>
+                          <img class="dish-image" src="/menu-placeholder.svg" alt={`Miejsce na zdjęcie: ${name[0]}`} />
+                          <div>
+                            <h3 data-pl={name[0]} data-en={name[1]}>{name[0]}</h3>
+                            {sections.length > 1 && slug !== "nalesniki" ? (
+                              <p
+                                data-pl={`${description[0]} — ${price}, mrożone — ${frozenPrice ?? "—"}`}
+                                data-en={`${description[1]} — ${price}, frozen — ${frozenPrice ?? "—"}`}
+                              >
+                                {description[0]} — {price}, mrożone — {frozenPrice ?? "—"}
+                              </p>
+                            ) : (
+                              <p
+                                data-pl={`${description[0]} — ${price}`}
+                                data-en={`${description[1]} — ${price}`}
+                              >
+                                {description[0]} — {price}
+                              </p>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      ))}
     </section>
   ))
 }
@@ -58,6 +143,9 @@ import { menuCategories, menuItems } from "../data/menu";
     document.documentElement.lang = language;
     document.querySelectorAll<HTMLElement>("[data-pl][data-en]").forEach((element) => {
       element.innerHTML = element.dataset[language] ?? "";
+    });
+    document.querySelectorAll<HTMLElement>("[data-pl-aria][data-en-aria]").forEach((element) => {
+      element.setAttribute("aria-label", element.dataset[`${language}Aria`] ?? "");
     });
   };
 
@@ -118,12 +206,69 @@ import { menuCategories, menuItems } from "../data/menu";
     color: var(--paper);
   }
 
+  .menu-section + .menu-section {
+    margin-top: 3rem;
+  }
+
+  .menu-subsection + .menu-subsection {
+    margin-top: 2rem;
+  }
+
+  .menu-subsection h5 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    scroll-margin-top: 1rem;
+  }
+
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 2rem;
+  }
+
+  .quick-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--graphite);
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .quick-links a:hover,
+  .quick-links a:focus-visible {
+    background: var(--graphite);
+    color: var(--paper);
+  }
+
   .menu-list {
     border-top: 1px solid var(--graphite);
   }
 
   .category-description {
     margin-bottom: 1.5rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+
+  .section-heading h4 {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
   }
 
   article {
@@ -143,6 +288,7 @@ import { menuCategories, menuItems } from "../data/menu";
   }
 
   h3,
+  h4,
   p {
     margin-top: 0;
   }
