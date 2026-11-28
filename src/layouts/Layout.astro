@@ -4,6 +4,9 @@ interface Props {
 }
 
 const { title } = Astro.props;
+const description =
+  "Domowe Jedzenie w Żyrardowie — domowe obiady, pierogi i pielmieni lepione ręcznie, naleśniki oraz dania na miejscu i na wynos.";
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -17,11 +20,61 @@ const { title } = Astro.props;
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap"
       rel="stylesheet"
     />
-    <meta
-      name="description"
-      content="Domowe Jedzenie - Pyszne, jak w domu"
-    />
-    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Domowe Jedzenie" />
+    <meta property="og:title" content="Domowe Jedzenie — domowe obiady i pierogi w Żyrardowie" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Domowe Jedzenie — domowe obiady i pierogi w Żyrardowie" />
+    <meta name="twitter:description" content={description} />
+    <title>{title} | Domowe obiady i pierogi w Żyrardowie</title>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "@id": "https://domowejedzenie.com/#restaurant",
+      name: "Domowe Jedzenie",
+      url: "https://domowejedzenie.com/",
+      description,
+      telephone: "+48571909999",
+      email: "kontakt@domowejedzenie.com",
+      servesCuisine: ["Polish", "Ukrainian"],
+      priceRange: "10–34 PLN",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Izy Zielińskiej 32/9",
+        addressLocality: "Żyrardów",
+        postalCode: "96-300",
+        addressCountry: "PL",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 52.06687,
+        longitude: 20.438966,
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "10:00",
+          closes: "19:00",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Saturday",
+          opens: "10:00",
+          closes: "15:00",
+        },
+      ],
+      sameAs: [
+        "https://glovoapp.com/pl/pl/zyrardow/stores/domowe-jedzenie-zrd",
+        "https://www.pyszne.pl/menu/domowe-jedzenie-zyrardow",
+      ],
+    })} />
   </head>
   <body>
     <slot />
